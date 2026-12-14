@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d55dad3c3433f8910f793708a9927bf8210ee28db0edc50132e7bcc744c0c28e",
-      "source": {
-        "revision": "3ba84eab547cbd973d656b4c582dd5b3bfc37ccd",
-        "path": "README.md",
-        "sha256": "a82237bd000954f57511dd847672fbdf9fcea5d93b5f56b3ef427287045e092b",
-        "authors": [
-          "Paul Erdős",
-          "Moshe Rosenfeld"
-        ],
-        "locator": "Section 4, printed page 358, numbered question 1 after the paragraph recalling Imre Ruzsa’s question.",
-        "prior_credit": "Erdős and Rosenfeld posed the uniform-bound question. The discussion following Proposition 4.1 gives a bound depending on the interval coefficient. The construction in Proposition 4.2 gives infinitely many integers with at least four divisors in such an interval for a suitable fixed coefficient."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist an absolute constant $K$ such that, for every $C>0$, there is a threshold $N_C$ for which every positive integer $n>N_C$ has at most $K$ positive divisors in the open interval $(\\sqrt n,\\,\\sqrt n+C\\sqrt[4]{n})$?",
@@ -36,7 +23,44 @@
           "title": "平方根右侧四次根尺度内的因子数统一上界（Erdős 第 887 题）",
           "value": "形式化固定量词顺序，并精确计数严格大于平方根的区间内因子。它刻画在阈值可以随尺度系数改变时，是否有同一个上界适用于所有尺度系数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n 等于 N 时无需检查。若 n 是完全平方数，平方根因子因左端严格而排除。若右端是整数，等于右端的因子因右端严格而排除。空区间计数为零，C 为非正数时开区间为空。",
+        "correspondence": {
+          "conclusion": "目标要求 D_C(n) ≤ K。原问只询问绝对上界是否存在。证明 P 给出这样的 K，否证 ¬P 为每个 K 找到固定 C 并给出任意大的超界 n。",
+          "correspondence": "对整数 d 和非负下端 a，a < d 等价于 floor(a) < d。对正上端 b，d < b 等价于 d < ceil(b)。这两个等价式把 Lean 的 Finset.Ioo 转回原区间。自然数上的 atTop 最终成立与自然数严格阈值表述等价。",
+          "definitions": "令 D_C(n) 为满足 d 整除正整数 n 且严格落在平方根与平方根加 C 倍四次根之间的正整数 d 的数量。Lean 以自然数开区间和整除过滤定义同一有限集合。",
+          "hypotheses": "先选一个自然数 K，再遍历正实数 C。每个 C 允许选择自然数 N，随后每个大于 N 的自然数 n 都须满足结论。N 可取零，故覆盖的 n 自动为正数。",
+          "reviewer": "site-review-5ZHu-u1bJESYQwoBBZpAvF_C7F3iswooUmzPInoMmfo",
+          "scope": "审稿范围为原论文第 1 问。论文的四因子构造和后续五因子构造给出统一上界的下限。Chan 的平方数与近平方数结果附有各自的整数族条件。冻结版本的 Formal Conjectures 第 ii 项仅登记题目类型，使用 sorry。",
+          "source_statement": "Erdős 与 Rosenfeld，The factor-difference set of integers，Acta Arithmetica 79（1997），印本第 358 页第 4 节编号第 1 问。原文在转述 Ruzsa 的另一个区间问题后，用 We ask 引出这个绝对上界问题。"
+        },
+        "dependencies": "目标只导入 Mathlib，使用自然数区间、整除、有限集合基数、实平方根、实幂及自然数取整。冻结外部 Lean 源码与文献支撑题意和归功的核读。本站目标 elaboration 和任何将来的解答接纳由对应题仓的正式 CI 回执确认。",
+        "domains": "K、N、n、d 是自然数，C 和区间端点属于实数。n > N 蕴含 n > 0，d > √n 蕴含 d > 0，且精确实数嵌入保留所需的比较与整除对象。",
+        "evidence": {
+          "audit_sha256": "e827b8b61f3a971945e3367e1bf65df26a4aea8ec3b1d5c386443c719e46326c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c8ebc64600819ac4667b7a3f9dee749a60ca289938b52d9db96335175f22564b"
+        },
+        "nonvacuity": "任意自然数 N 上方都有 n，正系数也有实例。取 n=m(m+1)，其因子 m+1 比 √n 大且差小于一。因此每个固定正系数下都有任意大的 n 使区间计数至少为一。",
+        "preparer": "site-publication-3ba84eab547cbd973d656b4c582dd5b3bfc37ccd",
+        "reviewer": "site-review-5ZHu-u1bJESYQwoBBZpAvF_C7F3iswooUmzPInoMmfo",
+        "source_sha256": "a82237bd000954f57511dd847672fbdf9fcea5d93b5f56b3ef427287045e092b",
+        "target_digest": "d55dad3c3433f8910f793708a9927bf8210ee28db0edc50132e7bcc744c0c28e"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Moshe Rosenfeld"
+        ],
+        "locator": "Section 4, printed page 358, numbered question 1 after the paragraph recalling Imre Ruzsa’s question.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Rosenfeld posed the uniform-bound question. The discussion following Proposition 4.1 gives a bound depending on the interval coefficient. The construction in Proposition 4.2 gives infinitely many integers with at least four divisors in such an interval for a suitable fixed coefficient.",
+        "revision": "3ba84eab547cbd973d656b4c582dd5b3bfc37ccd",
+        "sha256": "a82237bd000954f57511dd847672fbdf9fcea5d93b5f56b3ef427287045e092b"
+      },
+      "state": "ready",
+      "target_digest": "d55dad3c3433f8910f793708a9927bf8210ee28db0edc50132e7bcc744c0c28e"
     }
   }
 }
