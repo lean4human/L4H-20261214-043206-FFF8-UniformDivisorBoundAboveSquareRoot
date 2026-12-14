@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "类型允许 K=0。任何固定正系数下取足够大的 m(m+1) 即可使开区间内有因子 m+1，从而零无法成为见证。",
+      "clause": "uniform-bound",
+      "conclusion": "命题的结论是同一个 K 给所有尺度的最终计数加上界。否证必须逐个击破任意候选 K，给出允许随 K 变化的固定正系数。",
+      "definitions": "上界夹在自然数基数的比较中，故自然数为充分的见证域。若把原文上界先视作非负实数，将它向上取整仍给出一个统一界。",
+      "dependencies": "从固定 Formal Conjectures 第 ii 项中，K 的类型由 Finset.card 的比较确定为自然数。本站在冻结目标中写明该类型，且只依赖 Mathlib。",
+      "hypotheses": "原文 for every c 在 K 选定之后。只对正 C 要求阈值即可处理非空开区间，非正 C 的空区间自动满足任何自然数上界。",
+      "nonvacuity": "每个 N 之上确有正整数待检，且同一个 C 下确实会遇到任意大的非空计数实例，故最外层存在量词面临实际的计数约束。",
+      "quantifiers": "K 是最外层存在量词的见证，因此同一个自然数 K 须服务于其作用域中的所有正实数 C。原文 absolute constant 与这个顺序一致。",
+      "scope_and_credit": "该量词对应两位作者第 358 页第 1 问。固定 C 的 1+C² 上界属于前文的部分结果。无穷多个五因子例子只排除 K 小于五。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "任意小的正实数仍在量词范围中。C=0 对应重合端点，C<0 对应倒置端点，这两种情况下开区间均没有整数。",
+      "clause": "positive-scale",
+      "conclusion": "每个通过正性条件的 C 都进入最终上界断言，且该断言中的 K 沿用已选的全局自然数。",
+      "definitions": "C 乘的是 n 的实四分之一次幂。对于被检查的 n>0，这个乘积是正的实数区间长度，C 没有整数倍数限制。",
+      "dependencies": "实数的严格次序决定 0 < C。实幂作用于自然数的实数嵌入，在正底数上恰是通常的四次根。",
+      "hypotheses": "0 < C 是唯一的尺度前提。原文所写的任意 c 若涵盖零或负值，则此时右端不超过左端，因而无需为这些尺度额外证明计数估计。",
+      "nonvacuity": "固定 C 后，C n 的四次根随 n 无界增大。对充分大的 n=m(m+1)，因子 m+1 与平方根之差小于一，确实会落进该开区间。",
+      "quantifiers": "Lean 中全称遍历 C∈ℝ，再以 0 < C 进入该系数的阈值要求。中文题面逐字给出每个 C>0 以及阈值依赖于它。",
+      "scope_and_credit": "绝对界须跨越全部正实尺度。作者讨论的系数相关界和 E887 固定正文中的 C>0 支撑此处解释，两个引用的作用分别是局部估计与原问重述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=N 的边界按原问排除。即使有有限多个失败实例，也可以提高该尺度的 N，故有限失败本身无法否证目标。",
+      "clause": "eventual-threshold",
+      "conclusion": "对自然数上的 atTop，最终成立等价于从某个自然数起全称成立。从 n≥M 得到 n>M，反向可改用 M=N+1。",
+      "definitions": "稿件的 N_C 描述局部阈值。Lean 用闭合命题内的自然数存在量词表达逐系数见证，不需要另设阈值函数。",
+      "dependencies": "Formal Conjectures 的第 ii 项用 Filter.atTop，本站展开为自然数尾段的严格阈值。等价性只依赖自然数的后继和线性次序。",
+      "hypotheses": "在自然数域，N<n 直接推出 n≥1。若原文阈值可取实数，可以用其非负上整替换并保持最终性。",
+      "nonvacuity": "对任何 N，至少有 N+1 待查，且 n=m(m+1) 随 m 无界。因此固定阈值既无法消除所有 n，也无法消除真实的任意大反例族。",
+      "quantifiers": "存在 N 在全称 C 之后、全称 n 之前。同一个给定 C 下选定 N 后，必须检查所有 n>N；改变 C 时可重新选 N。",
+      "scope_and_credit": "这正是第 358 页 n>n₀(c) 的范围。第 2 问的阶乘序列和 Chan 定理的平方数或近平方数限制都属于别处的结论。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "平方根为整数时，d=a 被左端排除。上端为整数时，d=b 被右端排除。当 b 非整数，floor(b)<b，所以 d=floor(b) 仍可计入。",
+      "clause": "open-fourth-root-window",
+      "conclusion": "Finset.Ioo 的两个严格整数不等式恰选出满足 a<d<b 的自然数。随后整除过滤把窗口中的整数缩为原问要求的因子。",
+      "definitions": "设 a=√n、b=√n+C·n^(1/4)。对自然数 d 且 a≥0、b>0，有 floor(a)<d 当且仅当 a<d，也有 d<ceil(b) 当且仅当 d<b。",
+      "dependencies": "Mathlib 的 Real.sqrt 与以实数 1/4 为指数的实幂分别给出两种根，Nat.floor、Nat.ceil 与 Finset.Ioo 将实端点换成整数筛选。",
+      "hypotheses": "n>0 保证 a≥0，C>0 保证 b>a。自然数取整在此范围与通常实数取整一致，实数幂的底数也始终为正。",
+      "nonvacuity": "例如 n=12、C=1 时，窗口约为 (3.46,5.33)，自然数 4 和 5 在窗口内，整除筛选留下 4。这个实例同时核对了两端的取整方向。",
+      "quantifiers": "窗口端点随当前 C 与 n 确定，每个自然数候选 d 用同一对端点进行筛选。区间长度是 C 倍四次根，左端是平方根。",
+      "scope_and_credit": "原文 between 由固定 E887 正文和第 ii 项具体化为单侧开区间。Chan 的对称区间只在其整数族上为本站窗口提供上界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空的因子集合基数为零。完全平方数的中点因子排除，互补因子在平方根下方排除，同一个正因子在 Finset 中只出现一次。",
+      "clause": "distinct-divisor-count",
+      "conclusion": "Lean 用 ≤ K 表达 at most K，恰好 K 个即满足。要否证全局存在性，须对每个 K 在某个固定 C 下找到任意大的 n 且计数严格大于 K。",
+      "definitions": "d ∣ n 是自然数整除，Finset.card 统计不同元素。每个 d 满足 d>√n≥0，自动是正因子。成对因子分解没有额外计数项。",
+      "dependencies": "Finset.filter 以可判定的自然数整除筛选候选，Finset.card 将其转成自然数比较。固定目标本身无需引入外部证明库。",
+      "hypotheses": "整除和严格窗口是同时成立的筛选条件。n 已由阈值条件限制为正整数，d=0 不会进入候选集合。",
+      "nonvacuity": "n=12、C=1 时只计因子 4，窗口中的 5 并不整除 12。C=1 时的普遍上界还可由相应整数因子和落在长度为一的开区间推出。",
+      "quantifiers": "计数作用于给定 C、n 的有限因子集合，外层对所有足够大的 n 断言该数至多为所选 K。d 是集合过滤器的局部变量。",
+      "scope_and_credit": "作者给出四因子族。固定 Apache 2.0 的后续源码给出五因子族及四锐性的否证。两个族都给必要的下界，第 1 问检验的是任意候选上界能否普遍成立。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c8ebc64600819ac4667b7a3f9dee749a60ca289938b52d9db96335175f22564b",
+  "repository": "lean4human/L4H-20261214-043206-FFF8-UniformDivisorBoundAboveSquareRoot",
+  "reviewer_operation": "site-review-5ZHu-u1bJESYQwoBBZpAvF_C7F3iswooUmzPInoMmfo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定的 Acta Arithmetica 79 卷 4 期（1997），印本第 358 页、PDF 第 6 页，第 4 节编号第 1 问原文为 “Is there an absolute constant K, so that for every c, the number of divisors of n between √n and √n + c ⁴√n is at most K for n > n₀(c) ?”。固定 E887 索引的正文和 Formal Conjectures 第 ii 项明确采用正实数系数和单侧开区间。原文 “for every c” 中的非正系数对应空开区间，无需增加有效约束。即使将原文 “between” 理解为含端点，至多相差两个因子，调整绝对上界即可得到同一个存在性问题。第 356 页的系数相关上界与四因子构造给出部分信息。后续结果分别限制整数的类型、缩窄区间或提高可无穷多次达到的固定下界。编号第 2 问、Ruzsa 转述和四的锐性各自另有范围。本站固定完整的存在性命题 P，证明方向为 ∃K ∀C>0 ∃N ∀n>N，计数≤K。否证方向为 ∀K ∃C>0 ∀N ∃n>N，计数>K。",
+  "source_digest": "a82237bd000954f57511dd847672fbdf9fcea5d93b5f56b3ef427287045e092b",
+  "target_id": "proposition"
+}
