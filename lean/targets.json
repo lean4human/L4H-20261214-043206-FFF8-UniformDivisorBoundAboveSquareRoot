@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-043206-FFF8-UniformDivisorBoundAboveSquareRoot",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d55dad3c3433f8910f793708a9927bf8210ee28db0edc50132e7bcc744c0c28e",
+      "source": {
+        "revision": "23e6fef4501a8a82cadb114881cfe2200dd5a162",
+        "path": "README.md",
+        "sha256": "2532cd47ff8145ddf7f6f8ce6499edc6d285354e363ba608243295ec8d76c0de",
+        "authors": [
+          "Paul Erdős",
+          "Moshe Rosenfeld"
+        ],
+        "locator": "Section 4, printed page 358, numbered question 1 after the paragraph recalling Imre Ruzsa’s question.",
+        "prior_credit": "Erdős and Rosenfeld posed the uniform-bound question. The discussion following Proposition 4.1 gives a bound depending on the interval coefficient. The construction in Proposition 4.2 gives infinitely many integers with at least four divisors in such an interval for a suitable fixed coefficient."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist an absolute constant $K$ such that, for every $C>0$, there is a threshold $N_C$ for which every positive integer $n>N_C$ has at most $K$ positive divisors in the open interval $(\\sqrt n,\\,\\sqrt n+C\\sqrt[4]{n})$?",
+          "title": "A Uniform Bound on Divisors in a Fourth-Root Interval Above the Square Root (Erdős Problem 887)",
+          "value": "The formal statement fixes the order of the quantifiers and gives an exact count of divisors strictly above the square root. It captures whether one bound works for every interval coefficient when the threshold can depend on that coefficient."
+        },
+        "zh": {
+          "statement": "是否存在一个绝对常数 $K$，使得对每个 $C>0$，都有一个阈值 $N_C$，且每个满足 $n>N_C$ 的正整数在开区间 $(\\sqrt n,\\,\\sqrt n+C\\sqrt[4]{n})$ 内至多有 $K$ 个正因子？",
+          "title": "平方根右侧四次根尺度内的因子数统一上界（Erdős 第 887 题）",
+          "value": "形式化固定量词顺序，并精确计数严格大于平方根的区间内因子。它刻画在阈值可以随尺度系数改变时，是否有同一个上界适用于所有尺度系数。"
+        }
+      }
+    }
+  }
 }
